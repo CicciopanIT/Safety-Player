@@ -1,0 +1,64 @@
+
+# Ambienti virtuali Python
+.venv/
+venv/
+env/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+
+# File generati da PyInstaller
+build/
+dist/
+
+# Impostazioni degli editor
+.vscode/
+.idea/
+
+# File temporanei e log
+*.log
+*.tmp
+*.bak
+
+# File temporanei Windows
+Thumbs.db
+Desktop.ini
+
+# Profili locali
+data/profiles/*
+
+# Configurazioni riservate
+.env
+.env.*
+
+# File di marker dei video
+*.safety.json
+
+# File multimediali usati per i test
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.vob
+
+# Librerie binarie di terze parti
+*.dll
+*.pyd
+*.lib
+*.a
+
+# Eseguibili e pacchetti di installazione
+*.exe
+*.msi
+
+# Archivi delle dipendenze
+*.7z
+# Componenti MPV locali
+app/lib/mpv/
+
+# Raccolta locale delle licenze in fase di verifica
+/licenses/
+
+# Configurazione PyInstaller precedente
+/AI_Safety_Player.spec

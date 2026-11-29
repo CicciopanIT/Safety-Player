@@ -1,0 +1,9 @@
+
+# Interfaccia grafica
+PySide6==6.11.2
+
+# Riproduzione multimediale
+mpv==1.0.8
+
+# Compilazione dell'eseguibile Windows
+pyinstaller==6.22.3
