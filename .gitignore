@@ -62,3 +62,10 @@ app/lib/mpv/
 
 # Configurazione PyInstaller precedente
 /AI_Safety_Player.spec
+
+# Windows installer generated files
+/installer/payload/
+/installer/output/
+/installer/source.zip
+/installer/runtime/
+/installer/test_*/

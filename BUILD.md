@@ -77,3 +77,10 @@ Third-party components retain their respective licenses.
 Anyone redistributing a compiled version must comply with all applicable third-party licensing requirements, including corresponding source code obligations where applicable.
 
 See LICENSE and THIRD_PARTY_LICENSES.md for further information.
+## Building the Windows installer
+
+The installer uses an isolated Python Embeddable
+3.14.10 runtime.
+
+For detailed instructions, see
+[installer/README.md](installer/README.md).

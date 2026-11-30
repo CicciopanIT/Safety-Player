@@ -106,3 +106,16 @@ The Python package license declarations were checked using the metadata of the i
 This document is a preliminary inventory of third-party components and does not replace their original license texts or copyright notices.
 
 Before public binary distribution, all applicable license texts, copyright notices, corresponding source code and other redistribution requirements must be verified and provided as required.
+
+## Online installer distribution
+
+The Windows installer does not bundle Python,
+PySide6, Shiboken6, python-mpv or libmpv binaries.
+
+These components are downloaded directly from their
+respective providers during installation.
+
+All third-party components remain subject to their
+respective licenses.
+
+The installer scripts are licensed under GPL-3.0-only.

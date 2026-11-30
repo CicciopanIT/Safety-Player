@@ -63,3 +63,15 @@ GNU General Public License version 3 (GPL-3.0-only).
 See the LICENSE file for the complete license text.
 
 Third-party components retain their respective licenses.
+## Windows installer
+
+Safety Player provides an online Windows installer.
+
+The installer downloads Python, PySide6, Shiboken6,
+python-mpv and libmpv directly from their providers.
+
+An internet connection is required during installation.
+Local media playback works offline.
+
+Installer build instructions are available in
+[installer/README.md](installer/README.md).
