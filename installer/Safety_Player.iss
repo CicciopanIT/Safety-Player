@@ -1,4 +1,4 @@
-
+﻿
 #define MyAppName "Safety Player"
 #define MyAppVersion "1.0.0"
 #define MyAppURL "https://github.com/CicciopanIT/Safety-Player"
@@ -39,7 +39,11 @@ Source: "payload\launcher.py"; DestDir: "{app}"; Flags: ignoreversion
 Source: "payload\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "payload\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "payload\THIRD_PARTY_LICENSES.md"; DestDir: "{app}"; Flags: ignoreversion
-Source: "scripts\Install_Dependencies.ps1"; DestDir: "{tmp}"; Flags: deleteafterinstall
+Source: "scripts\Install_Dependencies.ps1"; DestDir: "{tmp}"; Flags: dontcopy
+
+Source: "{tmp}\sp\runtime\python\*"; DestDir: "{app}\runtime\python"; Flags: external ignoreversion recursesubdirs createallsubdirs; ExternalSize: 850000000
+Source: "{tmp}\sp\app\lib\mpv\libmpv-2.dll"; DestDir: "{app}\app\lib\mpv"; Flags: external ignoreversion; ExternalSize: 123817984
+Source: "{tmp}\sp\installation.log"; DestDir: "{app}"; Flags: external ignoreversion
 
 [Icons]
 Name: "{group}\Safety Player"; Filename: "{app}\runtime\python\pythonw.exe"; Parameters: """{app}\launcher.py"""; WorkingDir: "{app}"; IconFilename: "{app}\assets\Safety_Player.ico"
@@ -60,35 +64,29 @@ Type: dirifempty; Name: "{app}\app"
 Type: dirifempty; Name: "{app}"
 
 [Code]
-procedure CurStepChanged(CurStep: TSetupStep);
+function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   ResultCode: Integer;
-  Params: String;
+  Params, StageDir: String;
 begin
-  if CurStep = ssPostInstall then
-  begin
-    WizardForm.StatusLabel.Caption :=
-      'Downloading and installing dependencies...';
-
-    Params :=
-      '-NoProfile -ExecutionPolicy Bypass -File "' +
+  Result := '';
+  StageDir := ExpandConstant('{tmp}\sp');
+  try
+    ExtractTemporaryFile('Install_Dependencies.ps1');
+    Params := '-NoProfile -ExecutionPolicy Bypass -File "' +
       ExpandConstant('{tmp}\Install_Dependencies.ps1') +
-      '" -InstallDir "' + ExpandConstant('{app}') + '"';
-
+      '" -InstallDir "' + StageDir + '"';
     if not Exec(
       ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
-      Params,
-      ExpandConstant('{app}'),
-      SW_SHOW,
-      ewWaitUntilTerminated,
-      ResultCode
+      Params, ExpandConstant('{tmp}'), SW_SHOW,
+      ewWaitUntilTerminated, ResultCode
     ) then
-      RaiseException('Unable to start dependency installation.');
-
-    if ResultCode <> 0 then
-      RaiseException(
-        'Dependency installation failed. Error: ' +
-        IntToStr(ResultCode)
-      );
+      Result := 'Unable to start dependency preparation.'
+    else if ResultCode <> 0 then
+      Result := 'Dependency preparation failed. Check your internet connection and try again.';
+  except
+    Result := 'Dependency preparation failed: ' + GetExceptionMessage;
   end;
+  if (Result <> '') and (ActiveLanguage = 'italian') then
+    Result := 'Impossibile preparare le dipendenze. Verifica la connessione Internet e riprova. Nessun file del programma e stato installato in questa fase.';
 end;
